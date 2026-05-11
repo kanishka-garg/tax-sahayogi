@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Sahayogi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <!-- Logo representation since we don't have the standalone SVG -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-symbols-outlined" style="color:#00185B; font-size: 32px; font-variation-settings: 'FILL' 1;">api</span>
+                    </div>
+                    <div class="logo-text">
+                        <span class="tax">tax</span>
+                        <span class="sahayogi">Sahayogi</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle"><span class="material-symbols-outlined">left_panel_close</span></button>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">grid_view</span> Dashboard</a>
+                <a href="#" class="nav-item active"><span class="material-symbols-outlined">chat_bubble</span> Ask Sahayogi</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">edit_document</span> Drafting Studio</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">description</span> Document Writer</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">group</span> Clients</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">menu_book</span> Knowledge Base</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">person</span> Personalize</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">help</span> Help & Support</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">credit_card</span> Billing</a>
+                
+                <div class="user-profile-menu">
+                    <!-- Popover (hidden by default) -->
+                    <div class="profile-popover" id="profile-popover">
+                        <div class="popover-header">
+                            <div class="avatar blue">
+                                <span class="material-symbols-outlined">person</span>
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">User Name</span>
+                                <span class="user-email">user@taxsahayogi.com</span>
+                            </div>
+                        </div>
+                        <a href="#" class="popover-item"><span class="material-symbols-outlined">person</span> Profile</a>
+                        <a href="#" class="popover-item"><span class="material-symbols-outlined">settings</span> Settings</a>
+                        <a href="#" class="popover-item logout"><span class="material-symbols-outlined">logout</span> Logout</a>
+                    </div>
+                    
+                    <div class="profile-trigger" id="profile-trigger" onclick="toggleProfile()">
+                        <div class="avatar blue">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">User Name</span>
+                            <span class="user-email">user@taxsahayogi.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1 class="greeting">Good Afternoon User Name</h1>
+                <div class="search-bar">
+                    <span class="material-symbols-outlined search-icon">search</span>
+                    <input type="text" placeholder="Search">
+                </div>
+            </header>
+
+            <div class="content-body" id="content-body">
+                <!-- Landing State -->
+                <div id="landing-state" class="state-container active">
+                    <div class="center-stage">
+                        <h2 class="main-title">Ask Sahayogi, <span class="highlight">Get Clear answer</span></h2>
+                        <p class="subtitle">Use Ask Tax for business-friendly understanding, citation-backed answers, and draft-ready next steps.</p>
+                        
+                        <div class="category-pills">
+                            <button class="pill">GST</button>
+                            <button class="pill">Income Tax</button>
+                            <button class="pill">Customs</button>
+                            <button class="pill">Corporate Tax</button>
+                            <button class="pill">General Queries</button>
+                        </div>
+
+                        <div class="input-container large">
+                            <textarea id="main-input" placeholder="Ask anything About GST, Income tax, Notices......" onkeypress="handleEnter(event)"></textarea>
+                            <div class="input-actions">
+                                <button class="action-btn attach"><span class="material-symbols-outlined">attach_file</span></button>
+                                <div class="right-actions">
+                                    <button class="action-btn mic"><span class="material-symbols-outlined">mic</span></button>
+                                    <button class="send-btn" onclick="handleSend()"><span class="material-symbols-outlined">send</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="suggest-prompts-section">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined sparkle-icon" style="color: #0748FF;">auto_awesome</span>
+                                <h3>Suggest Prompt</h3>
+                            </div>
+                            
+                            <div class="prompt-grid">
+                                <div class="prompt-card" onclick="submitPrompt('Can ITC be claimed after September filing cut-off if invoice was missed earlier?')">
+                                    <p>Can ITC be claimed after September filing cut-off if invoice was missed earlier?</p>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </div>
+                                <div class="prompt-card" onclick="submitPrompt('What steps can be taken if an invoice is not received before the GST return filing deadline?')">
+                                    <p>What steps can be taken if an invoice is not received before the GST return filing deadline?</p>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </div>
+                                <div class="prompt-card" onclick="submitPrompt('How to rectify input tax credit discrepancies after the return submission?')">
+                                    <p>How to rectify input tax credit discrepancies after the return submission?</p>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </div>
+                                <div class="prompt-card" onclick="submitPrompt('Are there any penalties for claiming ITC on invoices filed late?')">
+                                    <p>Are there any penalties for claiming ITC on invoices filed late?</p>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat State -->
+                <div id="chat-state" class="state-container">
+                    <div class="chat-header">
+                        <button class="back-btn" onclick="showLanding()">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                            Back to ask Sahayogi
+                        </button>
+                        <div class="chat-actions">
+                            <button class="share-btn">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">ios_share</span> Share
+                            </button>
+                            <button class="more-btn">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-history" id="chat-history">
+                        <!-- Messages go here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-divider">
+                    <hr>
+                    <span class="footer-disclaimer">
+                        <span class="material-symbols-outlined lock-icon">lock</span>
+                        Tax Sahayogi is AI, Verify with a qualified tax expert
+                    </span>
+                    <hr>
+                </div>
+                <div class="beta-banner">
+                    Beta—Under development. AI may make mistakes — always verify with a qualified professional.
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
